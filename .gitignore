@@ -1,0 +1,38 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / TypeScript
+node_modules/
+gateway/dist/
+gateway/coverage/
+*.tsbuildinfo
+
+# Local data and caches (keep directory placeholders)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/cache/
+*.sqlite
+*.sqlite3
+*.db
+.cache/
+huggingface_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

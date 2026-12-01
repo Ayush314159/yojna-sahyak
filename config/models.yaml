@@ -1,0 +1,48 @@
+# Model registry for LiteLLM (single LLM gateway, zero-cost providers).
+# Exact free-tier model IDs change frequently. Verify and paste current IDs
+# from each provider console in Phase 3 before running live calls.
+# Never hardcode model names in Python modules.
+
+providers:
+  groq:
+    api_key_env: GROQ_API_KEY
+    rpm_limit: 30          # TODO(verify): check current Groq free-tier RPM/RPD limits
+    rpd_limit: 1000
+    models:
+      primary: "TODO(verify): groq/<exact-model-id>"   # e.g. Llama 3.3 70B or gpt-oss-120b from console.groq.com
+  gemini:
+    api_key_env: GEMINI_API_KEY
+    rpm_limit: 15          # TODO(verify): check current Google AI Studio free-tier limits
+    rpd_limit: 1500
+    models:
+      primary: "TODO(verify): gemini/<exact-model-id>" # e.g. Flash / Flash-Lite ID from aistudio.google.com
+  ollama:
+    base_url_env: OLLAMA_BASE_URL
+    rpm_limit: 120
+    rpd_limit: 100000
+    models:
+      primary: "TODO(verify): ollama/<exact-local-tag>" # e.g. qwen2.5:7b or gemma3:4b installed locally
+
+# Task routing: ordered provider fallback list per role.
+# When LLM_MODE=local, all tasks route exclusively to ollama.
+tasks:
+  extract:
+    fallback_order: [groq, gemini, ollama]
+    temperature: 0.0
+    max_tokens: 512
+  answer:
+    fallback_order: [groq, gemini, ollama]
+    temperature: 0.1
+    max_tokens: 1024
+  draft_rules:
+    fallback_order: [gemini, groq, ollama]
+    temperature: 0.0
+    max_tokens: 2048
+  translate:
+    fallback_order: [groq, gemini, ollama]
+    temperature: 0.1
+    max_tokens: 1024
+  verify:
+    fallback_order: [groq, gemini, ollama]
+    temperature: 0.0
+    max_tokens: 512

@@ -1,0 +1,25 @@
+# Seed list of government schemes to crawl from myScheme.
+# Add more entries following the same schema; run `uv run python -m pipelines.run_ingest`
+# to fetch and parse updated documents. Keep scheme_id lowercase kebab-case.
+
+schemes:
+  - scheme_id: pm-kisan
+    name: Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)
+    url: https://www.myscheme.gov.in/schemes/pm-kisan
+    url_hi: https://www.myscheme.gov.in/hi/schemes/pm-kisan
+    level: central
+    state: null
+
+  - scheme_id: pmuy
+    name: Pradhan Mantri Ujjwala Yojana
+    url: https://www.myscheme.gov.in/schemes/pmuy
+    url_hi: https://www.myscheme.gov.in/hi/schemes/pmuy
+    level: central
+    state: null
+
+  - scheme_id: jmmsy
+    name: Jharkhand Mukhyamantri Maiya Samman Yojana
+    url: https://www.myscheme.gov.in/schemes/jmmsy
+    url_hi: https://www.myscheme.gov.in/hi/schemes/jmmsy
+    level: state
+    state: Jharkhand
